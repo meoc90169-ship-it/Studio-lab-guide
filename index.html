@@ -248,6 +248,7 @@
   }
   .download-title{display:block;font-weight:800;font-size:1.1rem;}
   .download-sub{display:block;margin-top:4px;font-size:.93rem;}
+  .download-warn{display:block;margin-top:10px;padding:10px 12px;border-radius:8px;background:#fff4d6;color:#3d2e00;font-size:.93rem;}
   .download-box .link-row{margin-top:12px;}
   .download-box .btn-primary{background:#2f9e5b;}
   .download-box .btn-ghost{background:#fff;color:#1d6b3c;border-color:#2f9e5b;}
@@ -416,6 +417,24 @@
     .faq-img{width:100%;max-width:300px;margin:0 auto;}
   }
 
+  /* Câu bắt buộc đọc: thanh đỏ trên đầu */
+  .faq-must{border:2px solid #943238;scroll-margin-top:84px;}
+  .faq-must summary::before{content:none;}
+  .faq-must summary::after{top:auto;bottom:10px;transform:none;}
+  .faq-must-bar{display:block;margin:-14px -44px 12px -16px;padding:9px 16px;background:#943238;color:#fff;font-weight:800;font-size:.92rem;}
+  .faq-q::before{content:"Q. ";color:var(--blue);font-weight:800;}
+
+  /* ---- Cổng xác nhận khi vào trang ---- */
+  html.gate-on{overflow:hidden;}
+  .gate{position:fixed;inset:0;z-index:9999;display:flex;overflow-y:auto;padding:20px;background:var(--bg);}
+  .gate[hidden]{display:none;}
+  .gate-box{margin:auto;width:100%;max-width:480px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;}
+  .gate-box h2{margin:0 0 12px;font-size:1.35rem;line-height:1.35;color:var(--text);}
+  .gate-box p{margin:0 0 12px;color:var(--text);}
+  .gate-box .gate-warn{padding:12px 14px;border-radius:10px;background:#943238;color:#fff;font-weight:600;}
+  .gate-box .btn{width:100%;justify-content:center;margin-top:6px;padding:14px 18px;background:#2f6a94;color:#fff;cursor:pointer;}
+  .gate-box .btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px;}
+
   /* ---- Ủng hộ ---- */
   .source-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;}
   .source-box p{margin:0 0 14px;}
@@ -434,8 +453,21 @@
   .changelog b{color:var(--text);}
   footer{text-align:center;padding:32px 20px 48px;color:var(--text-muted);font-size:.85rem;}
 </style>
+<noscript><style>.gate{display:none}</style></noscript>
 </head>
 <body>
+
+<!-- ============ CỔNG XÁC NHẬN ============ -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" aria-describedby="gateText">
+  <div class="gate-box">
+    <h2 id="gateTitle">Đọc hết mục Hỏi đáp trước khi xem video</h2>
+    <div id="gateText">
+      <p>Bạn bắt buộc phải đọc hết mục <strong>Hỏi đáp</strong> trong trang này rồi mới xem video hướng dẫn.</p>
+      <p class="gate-warn">Câu hỏi nào đã có trong mục Hỏi đáp mà vẫn inbox thì Mèo sẽ không trả lời.</p>
+    </div>
+    <button class="btn" id="gateOk" type="button">Tôi cam kết sẽ đọc hết</button>
+  </div>
+</div>
 
 <div class="hero">
   <a class="backlink" href="https://ngannt2277-boop.github.io/google-ai-studio-guide/">← Về trang hướng dẫn Google AI Studio</a>
@@ -497,6 +529,7 @@
     <div class="download-box" id="download">
       <span class="download-title">⬇️ Link tải Extension Studio.lab</span>
       <span class="download-sub">Tải từ trang GitHub chính thức của tác giả <strong>dorimommy</strong>, không tải lại từ nguồn không rõ ràng.</span>
+      <span class="download-warn">⚠️ <strong>Phải mở link bằng trình duyệt.</strong> Đừng mở ngay trong Facebook, sẽ bị lỗi không tải được tệp. Đang xem trang này trong Facebook thì bấm <strong>dấu ba chấm (⋯ hoặc ⋮)</strong> ở góc màn hình rồi chọn <strong>"Mở trong trình duyệt bên ngoài"</strong>, hoặc bấm <strong>Copy link</strong> bên dưới rồi dán vào trình duyệt.</span>
       <div class="link-row">
         <a class="btn btn-primary" href="https://github.com/dorimommy/Studio.lab" target="_blank" rel="noopener">Mở link tải Extension ↗</a>
         <button class="btn btn-ghost copy-btn" type="button" data-copy="https://github.com/dorimommy/Studio.lab">📋 Copy link</button>
@@ -745,8 +778,8 @@
 
     <h3 class="group" id="faq-use">Khi đang dùng</h3>
 
-    <details class="faq-item">
-      <summary>Vừa gửi tin, AI chưa kịp thinking đã hiện Prohibited content ngay? <span class="new-badge">MỚI</span></summary>
+    <details class="faq-item faq-must">
+      <summary><span class="faq-must-bar">Bắt buộc phải đọc khi dùng Studio.lab, đây là tính năng không phải lỗi</span><span class="faq-q">Vừa gửi tin, AI chưa kịp thinking đã hiện Prohibited content ngay? <span class="new-badge">MỚI</span></span></summary>
       <div class="faq-answer">
         <p>Trường hợp này là <strong>model chưa viết được chữ nào</strong> đã bị chặn. Bản chất của extension là <strong>gỡ nhãn che</strong> để xem phần chữ model đã viết bên dưới, mà bên dưới không có gì thì gỡ ra cũng không có gì để xem.</p>
         <p class="faq-tip">💡 <strong>Cách xử lý:</strong> áp lệnh, hoặc dùng các tips thay đổi câu chữ trong tin nhắn của bạn, rồi bấm <strong>Rerun</strong> lại.</p>
@@ -754,8 +787,8 @@
       </div>
     </details>
 
-    <details class="faq-item" id="faq-cut">
-      <summary>AI đang viết được nửa chừng thì bị cắt ngang? <span class="new-badge">MỚI</span></summary>
+    <details class="faq-item faq-must" id="faq-cut">
+      <summary><span class="faq-must-bar">Bắt buộc phải đọc khi dùng Studio.lab, đây là tính năng không phải lỗi</span><span class="faq-q">AI đang viết được nửa chừng thì bị cắt ngang? <span class="new-badge">MỚI</span></span></summary>
       <div class="faq-answer">
         <p>Đó là phản hồi bị <strong>Prohibited</strong>, nhưng nhờ extension nên bạn vẫn xem được phần đã viết. Tùy mức độ mà xử lý:</p>
         <div class="faq-steps">
@@ -777,6 +810,15 @@
             <p>Hạ <strong>Thinking</strong> xuống mức <strong>Low</strong>, và đổi sang model dòng Flash / Lite. Hiện có: <strong>Gemini 3.5 Flash Lite</strong>, <strong>Gemini 3.1 Flash Lite</strong>, <strong>Gemini Flash Latest</strong>, <strong>Gemini Flash Lite Latest</strong>.</p>
           </div>
         </div>
+      </div>
+    </details>
+
+    <details class="faq-item" id="faq-scope">
+      <summary>Studio.lab có khiến văn phong dở đi hay viết ngắn hơn không? <span class="new-badge">MỚI</span></summary>
+      <div class="faq-answer">
+        <p>Studio.lab chỉ can thiệp trên bề mặt để <strong>gỡ nhãn Prohibited content</strong>. <strong>KHÔNG</strong> tác động tới nội dung của phản hồi, chất lượng văn phong, độ dài phản hồi hay bất cứ cái gì khác thuộc về nội dung.</p>
+        <p class="faq-warn">⚠️ Gặp lỗi model đưa ra phản hồi <strong>"Tôi không thể viết..."</strong> thì Studio.lab cũng không cứu được.</p>
+        <p class="faq-tip">💡 <strong>Cách xử lý:</strong> áp dụng các tips thường dùng như thay đổi nội dung, dán lệnh, dùng lệnh OOC, v.v.</p>
       </div>
     </details>
 
@@ -869,6 +911,25 @@
 </footer>
 
 <script>
+  // Cổng xác nhận: hiện mỗi lần vào trang, phải bấm cam kết mới dùng được trang
+  (function () {
+    var gate = document.getElementById('gate');
+    var ok = document.getElementById('gateOk');
+    var rest = Array.prototype.filter.call(document.body.children, function (el) {
+      return el !== gate && el.tagName !== 'SCRIPT';
+    });
+    document.documentElement.classList.add('gate-on');
+    rest.forEach(function (el) { el.inert = true; });
+    ok.focus();
+    ok.addEventListener('click', function () {
+      gate.hidden = true;
+      document.documentElement.classList.remove('gate-on');
+      rest.forEach(function (el) { el.inert = false; });
+      // Vào thẳng mục Hỏi đáp
+      document.getElementById('faq').scrollIntoView({behavior: 'instant', block: 'start'});
+    });
+  })();
+
   function safeGet(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
   function safeSet(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
 
