@@ -110,6 +110,11 @@
     font-family:inherit;
   }
   .btn:hover{transform:translateY(-1px);}
+  .hero-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px;margin:18px auto;}
+  .hero-nav a{display:block;padding:13px 10px;border-radius:14px;text-align:center;text-decoration:none;font-weight:800;color:#fff;}
+  .hero-nav .hn-tai{grid-column:1/-1;padding:17px 10px;font-size:1.15rem;background:#1f7a43;box-shadow:0 8px 20px -10px rgba(31,122,67,.9);}
+  .hero-nav .hn-video{background:#c2410c;}
+  .hero-nav .hn-faq{background:#943238;}
   .btn-primary{background:var(--blue);color:#fff;}
   .btn-ghost{background:transparent;color:var(--blue-deep);border-color:var(--line);}
   .unofficial{margin-top:16px;margin-bottom:0;font-size:.8rem;color:var(--text-muted);}
@@ -503,7 +508,7 @@
     <h2 id="gateTitle">Đọc hết mục Hỏi đáp trước khi xem video</h2>
     <div id="gateText">
       <p>Bạn bắt buộc phải đọc hết mục <strong>Hỏi đáp</strong> trong trang này rồi mới xem video hướng dẫn.</p>
-      <p>Đọc xong, bấm nút <strong>🎬 Xem video</strong> ở cuối mục Hỏi đáp để tới video.</p>
+      <p>Link tải, Video và Hỏi đáp đều có nút bấm ngay <strong>đầu trang</strong>.</p>
       <p class="gate-warn">Câu hỏi nào đã có trong mục Hỏi đáp mà vẫn inbox thì Mèo sẽ không trả lời.</p>
     </div>
     <button class="btn" id="gateOk" type="button">Tôi cam kết sẽ đọc hết</button>
@@ -514,6 +519,12 @@
   <a class="backlink" href="https://ngannt2277-boop.github.io/google-ai-studio-guide/">← Về trang hướng dẫn Google AI Studio</a>
   <h1>Studio.lab</h1>
   <p>Tiện ích mở rộng giúp chat trên Google AI Studio ổn định hơn, hạn chế mất chữ vì Prohibited content, và có thêm nhiều công cụ tiện lợi.</p>
+
+  <div class="hero-nav">
+    <a class="hn-tai" href="#download">⬇️ Tải extension</a>
+    <a class="hn-video" href="#video">🎬 Xem video</a>
+    <a class="hn-faq" href="#faq">❓ Đọc Hỏi đáp</a>
+  </div>
 
   <div class="news" id="news" data-ver="2026-12-29">
     <button class="news-close" type="button" aria-label="Ẩn thông báo">✕</button>
@@ -1054,8 +1065,8 @@
       gate.hidden = true;
       document.documentElement.classList.remove('gate-on');
       rest.forEach(function (el) { el.inert = false; });
-      // Vào thẳng mục Hỏi đáp
-      document.getElementById('faq').scrollIntoView({behavior: 'instant', block: 'start'});
+      // Ở lại đầu trang để thấy ngay nút tải, video, hỏi đáp
+      window.scrollTo(0, 0);
     });
   })();
 
